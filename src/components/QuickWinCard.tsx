@@ -180,7 +180,8 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 
 					<div className="quickwin-org-banner">
 						<div className="quickwin-org-text">
-							OPÉRATIONS LOGISTIQUES ENTREPÔT
+							<span className="quickwin-org-light">OPÉRATIONS</span> LOGISTIQUES
+							ENTREPÔT
 						</div>
 						<div className="quickwin-org-visual">
 							<img

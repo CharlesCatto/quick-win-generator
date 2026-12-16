@@ -8,12 +8,6 @@ select {
 	font-family: "Montserrat", sans-serif;
 }
 
-.quickwin-subtitle {
-	font-family: "Caveat", cursive;
-	font-size: 1.55rem;
-	font-weight: 700;
-}
-
 .app-shell {
 	min-height: 100vh;
 	background-color: var(--bg-light);
@@ -56,8 +50,9 @@ select {
 
 .quickwin-subtitle {
 	margin: 4px 0 0;
+	font-family: "Caveat", cursive;
 	font-size: 1.8rem;
-	font-weight: 600;
+	font-weight: 700;
 	color: var(--text-dark);
 }
 
@@ -161,6 +156,10 @@ select {
 	min-height: 76px;
 }
 
+.quickwin-textarea--single {
+	min-height: 150px;
+}
+
 .quickwin-body {
 	display: grid;
 	grid-template-columns: 1fr 1.1fr;
@@ -183,14 +182,17 @@ select {
 .quickwin-gains-grid {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	gap: 10px;
+	margin-top: 8px;
+	gap: 4px 12px;
 }
 
 .quickwin-gain-item {
+	position: relative;
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	gap: 4px;
-	padding: 6px 4px;
+	padding: 6px 8px 6px 26px;
 	border: 1px solid transparent;
 	border-radius: var(--radius-sm);
 	background-color: var(--bg-white);
@@ -202,6 +204,10 @@ select {
 }
 
 .quickwin-gain-box {
+	position: absolute;
+	left: 2px;
+	top: 50%;
+	transform: translateY(-50%);
 	width: 20px;
 	height: 20px;
 	border: 1.5px solid var(--primary-color);
@@ -215,6 +221,7 @@ select {
 }
 
 .quickwin-gain-content {
+	width: 100%;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -499,7 +506,7 @@ select {
 	}
 
 	.quickwin-gain-item {
-		padding: 10px;
+		padding: 10px 10px 10px 34px;
 		font-size: 0.84rem;
 		min-height: 44px;
 		text-align: left;
@@ -631,6 +638,17 @@ select {
 	grid-template-columns: repeat(2, 1fr);
 }
 
+.quickwin-card--pdf-export .quickwin-photo-actions,
+.quickwin-card--pdf-export .quickwin-photo-controls {
+	display: none;
+}
+
+.quickwin-card--pdf-export .quickwin-textarea {
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	overflow: hidden;
+}
+
 @media print {
 	.app-shell {
 		background-color: transparent;
@@ -643,7 +661,10 @@ select {
 		display: none;
 	}
 }
+.quickwin-card {
+	background-color: #66bc29;
+}
 
-.quickwin-textarea--single {
-	min-height: 150px;
+.quickwin-org-light {
+	font-weight: 400;
 }
