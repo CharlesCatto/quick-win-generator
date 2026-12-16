@@ -44,8 +44,16 @@ export function App() {
 	const handleDownloadPdf = async () => {
 		if (!exportRef.current || isExporting) return;
 		setIsExporting(true);
+		const cardEl = exportRef.current.querySelector(
+			".quickwin-card",
+		) as HTMLElement | null;
+
 		try {
-			const canvas = await html2canvas(exportRef.current, { scale: 2 });
+			cardEl?.classList.add("quickwin-card--pdf-export");
+			const canvas = await html2canvas(exportRef.current, {
+				scale: 2,
+				windowWidth: 1200,
+			});
 			const imgData = canvas.toDataURL("image/png");
 			const pdf = new jsPDF({
 				orientation: "landscape",
@@ -65,6 +73,7 @@ export function App() {
 			pdf.addImage(imgData, "PNG", x, y, width, height);
 			pdf.save("quick-win.pdf");
 		} finally {
+			cardEl?.classList.remove("quickwin-card--pdf-export");
 			setIsExporting(false);
 		}
 	};

@@ -441,3 +441,32 @@
 		min-height: 42px;
 	}
 }
+
+.quickwin-card--pdf-export {
+	width: 1120px;
+	max-width: 1120px;
+	padding: 24px;
+	border-radius: 14px;
+}
+
+.quickwin-card--pdf-export .quickwin-top {
+	flex-direction: row;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.quickwin-card--pdf-export .quickwin-meta-row {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.quickwin-card--pdf-export .quickwin-body {
+	grid-template-columns: 1fr 1.1fr;
+}
+
+.quickwin-card--pdf-export .quickwin-gains-grid {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.quickwin-card--pdf-export .quickwin-photo-grid {
+	grid-template-columns: repeat(2, 1fr);
+}
