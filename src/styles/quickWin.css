@@ -310,3 +310,134 @@
 		display: none;
 	}
 }
+
+.quickwin-card,
+.quickwin-meta-row,
+.quickwin-body,
+.quickwin-left,
+.quickwin-box,
+.quickwin-gains-grid,
+.quickwin-photo-grid,
+.quickwin-photo-slot,
+.quickwin-footer,
+.quickwin-footer-actions {
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+@media (max-width: 860px) {
+	.quickwin-meta-row,
+	.quickwin-body {
+		grid-template-columns: 1fr;
+	}
+
+	.quickwin-gains-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.app-shell {
+		padding: 12px 10px 28px;
+		gap: 14px;
+		overflow-x: hidden;
+	}
+
+	.quickwin-card {
+		padding: 16px 14px;
+		border-radius: 12px;
+	}
+
+	.quickwin-top {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+		margin-bottom: 14px;
+	}
+
+	.quickwin-title {
+		font-size: 1.65rem;
+		line-height: 1.15;
+	}
+
+	.quickwin-subtitle {
+		font-size: 0.92rem;
+	}
+
+	.quickwin-box {
+		padding: 12px;
+		border-radius: 12px;
+	}
+
+	.quickwin-input,
+	.quickwin-textarea,
+	.quickwin-caption-input {
+		font-size: 16px;
+	}
+
+	.quickwin-gains-grid {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.quickwin-gain-item {
+		padding: 10px;
+		font-size: 0.84rem;
+		min-height: 44px;
+	}
+
+	.quickwin-photos-header {
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.quickwin-photo-controls {
+		width: 100%;
+		justify-content: space-between;
+	}
+
+	.quickwin-photo-controls .quickwin-input {
+		flex: 1;
+		width: auto;
+	}
+
+	.quickwin-photo-grid {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+
+	.quickwin-photo-dropzone {
+		height: 185px;
+	}
+
+	.quickwin-photo-actions {
+		flex-wrap: wrap;
+		max-width: calc(100% - 16px);
+		justify-content: flex-end;
+	}
+
+	.quickwin-icon-btn {
+		width: 34px;
+		height: 34px;
+	}
+
+	.quickwin-footer {
+		padding: 14px;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.quickwin-footer-actions {
+		flex-direction: column;
+		width: 100%;
+	}
+
+	.quickwin-footer-actions .btn {
+		width: 100%;
+		justify-content: center;
+		min-height: 42px;
+	}
+}
