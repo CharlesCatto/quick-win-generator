@@ -1,16 +1,13 @@
 import { useRef } from "react";
-import {
-	ShieldCheck,
-	Smile,
-	TrendingUp,
-	Users,
-	Leaf,
-	GitBranch,
-	ImagePlus,
-	Search,
-	Trash2,
-	X,
-} from "lucide-react";
+import { ImagePlus, Search, Trash2, X } from "lucide-react";
+import ideaTeamImg from "../assets/quickwin-idea-team.png";
+import bannerTopImg from "../assets/gain-banner-top.png";
+import safetyImg from "../assets/gain-safety.png";
+import qualityImg from "../assets/gain-quality.png";
+import efficiencyImg from "../assets/gain-efficiency.png";
+import teamImg from "../assets/gain-team.png";
+import environmentImg from "../assets/gain-environment.png";
+import processImg from "../assets/gain-process.png";
 import type { GainKey, QuickWinData } from "../types/quickWin";
 
 interface QuickWinCardProps {
@@ -18,23 +15,38 @@ interface QuickWinCardProps {
 	onChange: (next: QuickWinData) => void;
 }
 
-const GAIN_ITEMS: { key: GainKey; label: string; icon: typeof ShieldCheck }[] =
-	[
-		{
-			key: "safety",
-			label: "Sécurité & Conditions de travail",
-			icon: ShieldCheck,
-		},
-		{ key: "quality", label: "Qualité & Satisfaction client", icon: Smile },
-		{
-			key: "efficiency",
-			label: "Efficacité & Gain de temps",
-			icon: TrendingUp,
-		},
-		{ key: "team", label: "Vie d'équipe & RH", icon: Users },
-		{ key: "environment", label: "Environnement & Déchets", icon: Leaf },
-		{ key: "process", label: "Modes opératoires & Process", icon: GitBranch },
-	];
+const GAIN_ITEMS: { key: GainKey; label: string; image: string }[] = [
+	{
+		key: "safety",
+		label: "Sécurité & Conditions de travail",
+		image: safetyImg,
+	},
+	{
+		key: "quality",
+		label: "Qualité & Satisfaction client",
+		image: qualityImg,
+	},
+	{
+		key: "efficiency",
+		label: "Efficacité & Gain de temps",
+		image: efficiencyImg,
+	},
+	{
+		key: "team",
+		label: "Vie d'équipe & RH",
+		image: teamImg,
+	},
+	{
+		key: "environment",
+		label: "Environnement & Déchets",
+		image: environmentImg,
+	},
+	{
+		key: "process",
+		label: "Modes opératoires & Process",
+		image: processImg,
+	},
+];
 
 function formatDateInput(raw: string): string {
 	const digits = raw.replace(/\D/g, "").slice(0, 8);
@@ -134,27 +146,50 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 			/>
 
 			<header className="quickwin-top">
-				<div>
+				<div className="quickwin-brand">
 					<h1 className="quickwin-title">Quick Win</h1>
 					<p className="quickwin-subtitle">Une idée, un impact !</p>
 				</div>
 
-				<div className="quickwin-box">
-					<label className="quickwin-label" htmlFor="qw-date">
-						RÉALISÉ LE
-					</label>
-					<input
-						id="qw-date"
-						type="text"
-						inputMode="numeric"
-						maxLength={10}
-						className="quickwin-input"
-						value={data.date}
-						placeholder="JJ/MM/AAAA"
-						onChange={(e) =>
-							updateField("date", formatDateInput(e.target.value))
-						}
+				<div className="quickwin-hero-visual">
+					<img
+						src={ideaTeamImg}
+						alt=""
+						className="quickwin-decor-img quickwin-hero-img"
 					/>
+				</div>
+
+				<div className="quickwin-top-right">
+					<div className="quickwin-box quickwin-date-box">
+						<label className="quickwin-label" htmlFor="qw-date">
+							RÉALISÉ LE
+						</label>
+						<input
+							id="qw-date"
+							type="text"
+							inputMode="numeric"
+							maxLength={10}
+							className="quickwin-input"
+							value={data.date}
+							placeholder="JJ/MM/AAAA"
+							onChange={(e) =>
+								updateField("date", formatDateInput(e.target.value))
+							}
+						/>
+					</div>
+
+					<div className="quickwin-org-banner">
+						<div className="quickwin-org-text">
+							OPÉRATIONS LOGISTIQUES ENTREPÔT
+						</div>
+						<div className="quickwin-org-visual">
+							<img
+								src={bannerTopImg}
+								alt=""
+								className="quickwin-decor-img quickwin-org-img"
+							/>
+						</div>
+					</div>
 				</div>
 			</header>
 
@@ -205,39 +240,22 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 			<div className="quickwin-body">
 				<div className="quickwin-left">
 					<div className="quickwin-box quickwin-field-group">
-						<span className="quickwin-label">DESCRIPTION</span>
-
-						<div>
-							<label className="quickwin-label" htmlFor="qw-irritant">
-								IRRITANT
-							</label>
-							<textarea
-								id="qw-irritant"
-								className="quickwin-textarea"
-								value={data.irritant}
-								placeholder="Décrire le problème terrain..."
-								onChange={(e) => updateField("irritant", e.target.value)}
-							/>
-						</div>
-
-						<div>
-							<label className="quickwin-label" htmlFor="qw-solution">
-								SOLUTION
-							</label>
-							<textarea
-								id="qw-solution"
-								className="quickwin-textarea"
-								value={data.solution}
-								placeholder="Décrire la solution mise en place ou proposée..."
-								onChange={(e) => updateField("solution", e.target.value)}
-							/>
-						</div>
+						<label className="quickwin-label" htmlFor="qw-description">
+							DESCRIPTION
+						</label>
+						<textarea
+							id="qw-description"
+							className="quickwin-textarea quickwin-textarea--single"
+							value={data.irritant}
+							placeholder={".....\n......."}
+							onChange={(e) => updateField("irritant", e.target.value)}
+						/>
 					</div>
 
 					<div className="quickwin-box">
 						<span className="quickwin-label">NATURE DU GAIN</span>
 						<div className="quickwin-gains-grid">
-							{GAIN_ITEMS.map(({ key, label, icon: Icon }) => {
+							{GAIN_ITEMS.map(({ key, label, image }) => {
 								const checked = data.gains[key];
 								return (
 									<button
@@ -249,8 +267,14 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 										<span className="quickwin-gain-box">
 											{checked ? "X" : ""}
 										</span>
-										<Icon size={16} />
-										<span>{label}</span>
+										<span className="quickwin-gain-content">
+											<img
+												src={image}
+												alt=""
+												className="quickwin-decor-img quickwin-gain-img"
+											/>
+											<span className="quickwin-gain-label">{label}</span>
+										</span>
 									</button>
 								);
 							})}

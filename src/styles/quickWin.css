@@ -1,3 +1,19 @@
+.app-shell,
+.quickwin-card,
+.quickwin-input,
+.quickwin-textarea,
+.quickwin-caption-input,
+.btn,
+select {
+	font-family: "Montserrat", sans-serif;
+}
+
+.quickwin-subtitle {
+	font-family: "Caveat", cursive;
+	font-size: 1.55rem;
+	font-weight: 700;
+}
+
 .app-shell {
 	min-height: 100vh;
 	background-color: var(--bg-light);
@@ -21,22 +37,88 @@
 .quickwin-top {
 	display: flex;
 	justify-content: space-between;
-	align-items: flex-start;
+	align-items: center;
 	gap: 16px;
-	margin-bottom: 18px;
+	margin-bottom: 24px;
+}
+
+.quickwin-brand {
+	flex-shrink: 0;
 }
 
 .quickwin-title {
 	margin: 0;
-	font-size: 2rem;
+	font-size: 2.65rem;
 	font-weight: 800;
+	line-height: 1.05;
 	color: var(--text-light);
 }
 
 .quickwin-subtitle {
 	margin: 4px 0 0;
-	font-size: 1rem;
+	font-size: 1.8rem;
+	font-weight: 600;
+	color: var(--text-dark);
+}
+
+.quickwin-hero-visual {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 1;
+}
+
+.quickwin-hero-img {
+	height: 102px;
+	width: auto;
+	object-fit: contain;
+	display: block;
+}
+
+.quickwin-top-right {
+	display: flex;
+	align-items: center;
+	gap: 44px;
+	flex: 0 0 auto;
+	justify-content: flex-end;
+}
+
+.quickwin-date-box {
+	margin: 0 auto;
+	min-width: 260px;
+	border-radius: 36px;
+	padding: 12px 24px;
+	text-align: center;
+}
+
+.quickwin-org-banner {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+}
+
+.quickwin-org-text {
+	font-size: 0.66rem;
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: 0.03em;
+	text-align: right;
+	max-width: 155px;
 	color: var(--text-light);
+}
+
+.quickwin-org-visual {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.quickwin-org-img {
+	height: 54px;
+	width: auto;
+	object-fit: contain;
+	display: block;
 }
 
 .quickwin-meta-row {
@@ -57,7 +139,7 @@
 	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.04em;
-	color: var(--secondary-color);
+	color: var(--text-dark);
 	margin-bottom: 6px;
 }
 
@@ -107,27 +189,50 @@
 .quickwin-gain-item {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	padding: 8px;
-	border: 1px solid var(--border-subtle);
+	gap: 4px;
+	padding: 6px 4px;
+	border: 1px solid transparent;
 	border-radius: var(--radius-sm);
 	background-color: var(--bg-white);
 	color: var(--text-dark);
-	font-size: 0.78rem;
-	text-align: left;
+	font-size: 0.75rem;
+	line-height: 1.2;
+	text-align: center;
 	cursor: pointer;
 }
 
 .quickwin-gain-box {
-	width: 18px;
-	height: 18px;
+	width: 20px;
+	height: 20px;
 	border: 1.5px solid var(--primary-color);
-	border-radius: 3px;
+	border-radius: 2px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	font-weight: 700;
+	font-size: 0.85rem;
 	flex-shrink: 0;
+}
+
+.quickwin-gain-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	flex: 0 1 auto;
+}
+
+.quickwin-gain-img {
+	height: 54px;
+	width: auto;
+	object-fit: contain;
+	display: block;
+}
+
+.quickwin-gain-label {
+	display: block;
+	max-width: 138px;
 }
 
 .quickwin-photos-header {
@@ -291,26 +396,6 @@
 	display: none;
 }
 
-@media (max-width: 860px) {
-	.quickwin-meta-row,
-	.quickwin-body {
-		grid-template-columns: 1fr;
-	}
-}
-
-@media print {
-	.app-shell {
-		background-color: transparent;
-		padding: 0;
-	}
-
-	.quickwin-footer,
-	.quickwin-photo-controls,
-	.quickwin-photo-actions {
-		display: none;
-	}
-}
-
 .quickwin-card,
 .quickwin-meta-row,
 .quickwin-body,
@@ -327,6 +412,21 @@
 }
 
 @media (max-width: 860px) {
+	.quickwin-top {
+		flex-wrap: wrap;
+	}
+
+	.quickwin-hero-visual {
+		order: 3;
+		width: 100%;
+		flex: none;
+	}
+
+	.quickwin-top-right {
+		order: 2;
+		flex-wrap: wrap;
+	}
+
 	.quickwin-meta-row,
 	.quickwin-body {
 		grid-template-columns: 1fr;
@@ -344,6 +444,12 @@
 		overflow-x: hidden;
 	}
 
+	.quickwin-card:not(.quickwin-card--pdf-export) .quickwin-decor-img,
+	.quickwin-card:not(.quickwin-card--pdf-export) .quickwin-hero-visual,
+	.quickwin-card:not(.quickwin-card--pdf-export) .quickwin-org-banner {
+		display: none;
+	}
+
 	.quickwin-card {
 		padding: 16px 14px;
 		border-radius: 12px;
@@ -356,13 +462,24 @@
 		margin-bottom: 14px;
 	}
 
+	.quickwin-top-right {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.quickwin-date-box {
+		min-width: 0;
+		border-radius: 12px;
+		text-align: left;
+	}
+
 	.quickwin-title {
 		font-size: 1.65rem;
 		line-height: 1.15;
 	}
 
 	.quickwin-subtitle {
-		font-size: 0.92rem;
+		font-size: 1.2rem;
 	}
 
 	.quickwin-box {
@@ -385,6 +502,11 @@
 		padding: 10px;
 		font-size: 0.84rem;
 		min-height: 44px;
+		text-align: left;
+	}
+
+	.quickwin-gain-content {
+		align-items: flex-start;
 	}
 
 	.quickwin-photos-header {
@@ -451,8 +573,38 @@
 
 .quickwin-card--pdf-export .quickwin-top {
 	flex-direction: row;
-	align-items: flex-start;
+	flex-wrap: nowrap;
+	align-items: center;
 	justify-content: space-between;
+}
+
+.quickwin-card--pdf-export .quickwin-hero-visual {
+	order: 0;
+	width: auto;
+	flex: 1;
+	display: flex;
+}
+
+.quickwin-card--pdf-export .quickwin-top-right {
+	order: 0;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: center;
+	display: flex;
+}
+
+.quickwin-card--pdf-export .quickwin-date-box {
+	min-width: 210px;
+	border-radius: 28px;
+	text-align: center;
+}
+
+.quickwin-card--pdf-export .quickwin-org-banner {
+	display: flex;
+}
+
+.quickwin-card--pdf-export .quickwin-decor-img {
+	display: block;
 }
 
 .quickwin-card--pdf-export .quickwin-meta-row {
@@ -467,6 +619,31 @@
 	grid-template-columns: repeat(3, 1fr);
 }
 
+.quickwin-card--pdf-export .quickwin-gain-item {
+	text-align: center;
+}
+
+.quickwin-card--pdf-export .quickwin-gain-content {
+	align-items: center;
+}
+
 .quickwin-card--pdf-export .quickwin-photo-grid {
 	grid-template-columns: repeat(2, 1fr);
+}
+
+@media print {
+	.app-shell {
+		background-color: transparent;
+		padding: 0;
+	}
+
+	.quickwin-footer,
+	.quickwin-photo-controls,
+	.quickwin-photo-actions {
+		display: none;
+	}
+}
+
+.quickwin-textarea--single {
+	min-height: 150px;
 }
