@@ -246,11 +246,14 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 						</label>
 						<textarea
 							id="qw-description"
-							className="quickwin-textarea quickwin-textarea--single"
+							className="quickwin-textarea quickwin-textarea--single quickwin-textarea--editor"
 							value={data.irritant}
 							placeholder={".....\n......."}
 							onChange={(e) => updateField("irritant", e.target.value)}
 						/>
+						<div className="quickwin-textarea quickwin-textarea--single quickwin-textarea--pdf">
+							{data.irritant}
+						</div>
 					</div>
 
 					<div className="quickwin-box">
