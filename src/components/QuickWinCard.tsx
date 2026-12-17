@@ -9,10 +9,12 @@ import teamImg from "../assets/gain-team.png";
 import environmentImg from "../assets/gain-environment.png";
 import processImg from "../assets/gain-process.png";
 import type { GainKey, QuickWinData } from "../types/quickWin";
+import { MAX_DESCRIPTION_CHARS } from "../utils/quickWinValidation";
 
 interface QuickWinCardProps {
 	data: QuickWinData;
 	onChange: (next: QuickWinData) => void;
+	showValidationErrors?: boolean;
 }
 
 const GAIN_ITEMS: { key: GainKey; label: string; image: string }[] = [
@@ -55,9 +57,30 @@ function formatDateInput(raw: string): string {
 	return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
 }
 
-export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
+function renderLimitedText(text: string, limit: number) {
+	if (text.length <= limit) {
+		return text;
+	}
+	return (
+		<>
+			<span>{text.slice(0, limit)}</span>
+			<span className="quickwin-text-overflow">{text.slice(limit)}</span>
+		</>
+	);
+}
+
+export function QuickWinCard({
+	data,
+	onChange,
+	showValidationErrors = false,
+}: QuickWinCardProps) {
 	const fileInputRef = useRef<HTMLInputElement | null>(null);
 	const activeSlotRef = useRef<number | null>(null);
+	const mirrorRef = useRef<HTMLDivElement | null>(null);
+
+	const descriptionLength = data.irritant.length;
+	const isDescriptionOver = descriptionLength > MAX_DESCRIPTION_CHARS;
+	const hasSelectedGain = Object.values(data.gains).some(Boolean);
 
 	const updateField = <K extends keyof QuickWinData>(
 		field: K,
@@ -135,6 +158,14 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 
 	const visiblePhotos = data.photos.slice(0, data.photoCount);
 
+	const isDateMissing =
+		showValidationErrors && (!data.date.trim() || data.date.trim().length < 10);
+	const isCollabMissing = showValidationErrors && !data.collaborator.trim();
+	const isUaMissing = showValidationErrors && !data.ua.trim();
+	const isZoneMissing = showValidationErrors && !data.zoneOrProcess.trim();
+	const isDescMissing = showValidationErrors && !data.irritant.trim();
+	const isGainMissing = showValidationErrors && !hasSelectedGain;
+
 	return (
 		<section className="quickwin-card" aria-label="Fiche Quick Win">
 			<input
@@ -160,15 +191,20 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 				</div>
 
 				<div className="quickwin-top-right">
-					<div className="quickwin-box quickwin-date-box">
+					<div
+						className={`quickwin-box quickwin-date-box ${
+							isDateMissing ? "quickwin-box--invalid" : ""
+						}`}
+					>
 						<label className="quickwin-label" htmlFor="qw-date">
-							RÉALISÉ LE
+							RÉALISÉ LE *
 						</label>
 						<input
 							id="qw-date"
 							type="text"
 							inputMode="numeric"
 							maxLength={10}
+							required
 							className="quickwin-input"
 							value={data.date}
 							placeholder="JJ/MM/AAAA"
@@ -195,13 +231,18 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 			</header>
 
 			<div className="quickwin-meta-row">
-				<div className="quickwin-box">
+				<div
+					className={`quickwin-box ${
+						isCollabMissing ? "quickwin-box--invalid" : ""
+					}`}
+				>
 					<label className="quickwin-label" htmlFor="qw-collab">
-						COLLABORATEUR RESPONSABLE
+						COLLABORATEUR RESPONSABLE *
 					</label>
 					<input
 						id="qw-collab"
 						type="text"
+						required
 						className="quickwin-input"
 						value={data.collaborator}
 						placeholder="Prénom NOM"
@@ -209,13 +250,18 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 					/>
 				</div>
 
-				<div className="quickwin-box">
+				<div
+					className={`quickwin-box ${
+						isUaMissing ? "quickwin-box--invalid" : ""
+					}`}
+				>
 					<label className="quickwin-label" htmlFor="qw-ua">
-						UA DU COLLABORATEUR
+						UA DU COLLABORATEUR *
 					</label>
 					<input
 						id="qw-ua"
 						type="text"
+						required
 						className="quickwin-input"
 						value={data.ua}
 						placeholder="Ex. UAG"
@@ -223,13 +269,18 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 					/>
 				</div>
 
-				<div className="quickwin-box">
+				<div
+					className={`quickwin-box ${
+						isZoneMissing ? "quickwin-box--invalid" : ""
+					}`}
+				>
 					<label className="quickwin-label" htmlFor="qw-zone">
-						ZONE OU PROCESS CONCERNÉ
+						ZONE OU PROCESS CONCERNÉ *
 					</label>
 					<input
 						id="qw-zone"
 						type="text"
+						required
 						className="quickwin-input"
 						value={data.zoneOrProcess}
 						placeholder="Zone ou process"
@@ -240,24 +291,62 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 
 			<div className="quickwin-body">
 				<div className="quickwin-left">
-					<div className="quickwin-box quickwin-field-group">
+					<div
+						className={`quickwin-box quickwin-field-group ${
+							isDescriptionOver || isDescMissing ? "quickwin-box--invalid" : ""
+						}`}
+					>
 						<label className="quickwin-label" htmlFor="qw-description">
-							DESCRIPTION
+							DESCRIPTION *
 						</label>
-						<textarea
-							id="qw-description"
-							className="quickwin-textarea quickwin-textarea--single quickwin-textarea--editor"
-							value={data.irritant}
-							placeholder={".....\n......."}
-							onChange={(e) => updateField("irritant", e.target.value)}
-						/>
-						<div className="quickwin-textarea quickwin-textarea--single quickwin-textarea--pdf">
-							{data.irritant}
+
+						<div className="quickwin-textarea-wrap quickwin-textarea--editor">
+							<div
+								ref={mirrorRef}
+								aria-hidden="true"
+								className="quickwin-textarea quickwin-textarea--single quickwin-textarea-mirror"
+							>
+								{renderLimitedText(data.irritant, MAX_DESCRIPTION_CHARS)}
+							</div>
+							<textarea
+								id="qw-description"
+								required
+								spellCheck={false}
+								className={`quickwin-textarea quickwin-textarea--single quickwin-textarea-input ${
+									isDescriptionOver ? "quickwin-textarea--over" : ""
+								}`}
+								value={data.irritant}
+								placeholder={".....\n......."}
+								onChange={(e) => updateField("irritant", e.target.value)}
+								onScroll={(e) => {
+									if (mirrorRef.current) {
+										mirrorRef.current.scrollTop = e.currentTarget.scrollTop;
+									}
+								}}
+							/>
 						</div>
+
+						<div className="quickwin-textarea quickwin-textarea--single quickwin-textarea--pdf">
+							{renderLimitedText(data.irritant, MAX_DESCRIPTION_CHARS)}
+						</div>
+
+						{descriptionLength > 0 && (
+							<div
+								className={`quickwin-char-counter ${
+									isDescriptionOver ? "quickwin-char-counter--over" : ""
+								}`}
+							>
+								{descriptionLength}/{MAX_DESCRIPTION_CHARS}
+							</div>
+						)}
 					</div>
 
-					<div className="quickwin-box">
-						<span className="quickwin-label">NATURE DU GAIN</span>
+					<div
+						className={`quickwin-box ${
+							isGainMissing ? "quickwin-box--invalid" : ""
+						}`}
+					>
+						<span className="quickwin-label">NATURE DU GAIN *</span>
 						<div className="quickwin-gains-grid">
 							{GAIN_ITEMS.map(({ key, label, image }) => {
 								const checked = data.gains[key];
@@ -326,7 +415,9 @@ export function QuickWinCard({ data, onChange }: QuickWinCardProps) {
 						)}
 					</div>
 
-					<div className="quickwin-photo-grid">
+					<div
+						className={`quickwin-photo-grid quickwin-photo-grid--count-${data.photoCount}`}
+					>
 						{visiblePhotos.map((photo, index) => (
 							<div key={photo.id} className="quickwin-photo-slot">
 								{photo.url ? (
