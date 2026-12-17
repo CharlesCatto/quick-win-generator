@@ -5,22 +5,33 @@ interface QuickWinFooterProps {
 	data: QuickWinData;
 	onDownloadPdf: () => void;
 	isExporting: boolean;
+	isValid: boolean;
+	onInvalidAttempt: () => void;
 }
 
 export function QuickWinFooter({
 	data,
 	onDownloadPdf,
 	isExporting,
+	isValid,
+	onInvalidAttempt,
 }: QuickWinFooterProps) {
 	const handleSendMail = () => {
+		if (!isValid) {
+			onInvalidAttempt();
+			return;
+		}
+
 		const subject = encodeURIComponent(
-			`Quick Win - ${data.ua || "UA"} - ${data.collaborator || "Collaborateur"}`,
+			`Quick Win - ${data.ua.trim()} - ${data.collaborator.trim()}`,
 		);
 		const body = encodeURIComponent(
-			`Bonjour,\n\nVeuillez trouver ci-joint la fiche Quick Win (${data.zoneOrProcess || "Process"}).\n\nIrritant : ${data.irritant}\nSolution : ${data.solution}`,
+			`Bonjour,\n\nVeuillez trouver ci-joint la fiche Quick Win (${data.zoneOrProcess.trim()}).\n\nRéalisé le : ${data.date.trim()}\nDescription : ${data.irritant.trim()}`,
 		);
 		window.location.href = `mailto:?subject=${subject}&body=${body}`;
 	};
+
+	const actionsLocked = isExporting || !isValid;
 
 	return (
 		<footer className="quickwin-footer" aria-label="Actions d'export">
@@ -32,6 +43,7 @@ export function QuickWinFooter({
 					className="btn btn--primary"
 					onClick={onDownloadPdf}
 					disabled={isExporting}
+					aria-disabled={actionsLocked}
 				>
 					<Download size={16} />
 					<span>
@@ -43,6 +55,8 @@ export function QuickWinFooter({
 					type="button"
 					className="btn btn--secondary"
 					onClick={handleSendMail}
+					disabled={isExporting}
+					aria-disabled={actionsLocked}
 				>
 					<Mail size={16} />
 					<span>Envoyer par mail</span>

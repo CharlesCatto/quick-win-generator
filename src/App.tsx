@@ -4,6 +4,7 @@ import { jsPDF } from "jspdf";
 import { QuickWinCard } from "./components/QuickWinCard";
 import { QuickWinFooter } from "./components/QuickWinFooter";
 import type { QuickWinData } from "./types/quickWin";
+import { validateQuickWin } from "./utils/quickWinValidation";
 
 function getTodayFormatted(): string {
 	const now = new Date();
@@ -39,10 +40,15 @@ const INITIAL_DATA: QuickWinData = {
 export function App() {
 	const [data, setData] = useState<QuickWinData>(INITIAL_DATA);
 	const [isExporting, setIsExporting] = useState(false);
+	const [showValidationErrors, setShowValidationErrors] = useState(false);
 	const exportRef = useRef<HTMLDivElement | null>(null);
 
+	const validation = validateQuickWin(data);
+
 	const handleDownloadPdf = async () => {
-		if (!exportRef.current || isExporting) return;
+		setShowValidationErrors(true);
+		if (!validation.valid || !exportRef.current || isExporting) return;
+
 		setIsExporting(true);
 		const cardEl = exportRef.current.querySelector(
 			".quickwin-card",
@@ -84,13 +90,33 @@ export function App() {
 				ref={exportRef}
 				style={{ width: "100%", display: "flex", justifyContent: "center" }}
 			>
-				<QuickWinCard data={data} onChange={setData} />
+				<QuickWinCard
+					data={data}
+					onChange={setData}
+					showValidationErrors={showValidationErrors}
+				/>
 			</div>
+
+			{showValidationErrors && !validation.valid && (
+				<div className="quickwin-validation-alert" role="alert">
+					{validation.overLimit && (
+						<div>La description dépasse la limite de 500 caractères.</div>
+					)}
+					{validation.missingFields.length > 0 && (
+						<div>
+							Champs obligatoires à compléter :{" "}
+							{validation.missingFields.join(", ")}.
+						</div>
+					)}
+				</div>
+			)}
 
 			<QuickWinFooter
 				data={data}
 				onDownloadPdf={handleDownloadPdf}
 				isExporting={isExporting}
+				isValid={validation.valid}
+				onInvalidAttempt={() => setShowValidationErrors(true)}
 			/>
 		</main>
 	);
